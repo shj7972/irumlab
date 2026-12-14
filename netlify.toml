@@ -2,7 +2,7 @@
   command = "npm run build"
   publish = "out"
 
-[[redirects]]
-  from = "/*"
-  to = "/404.html"
-  status = 404
+# 404 처리: 정적 export가 만들어내는 out/404.html을 Netlify가 자동으로 404 페이지로 사용한다.
+# 이전의 `/* -> /404.html 404` 규칙은 없는 경로를 404로 처리하는 용도였지만,
+# /contact 문의 폼이 보내는 POST(/__forms.html)까지 가로채 Netlify Forms 접수를 404로
+# 떨어뜨렸기 때문에 제거했다. 자동 404.html 처리로 방문자 동작은 동일하다.
