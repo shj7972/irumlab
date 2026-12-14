@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import LoadingSequence from "@/components/LoadingSequence";
 import { Suspense } from "react";
+import { canonical, NOINDEX_FOLLOW } from "@/lib/seo";
 
 export const metadata: Metadata = {
     title: "분석 중",
-    robots: { index: false, follow: false },
+    ...canonical("/naming/analysis"),
+    robots: NOINDEX_FOLLOW,
 };
 
 export default function AnalysisPage() {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
     title: "게임 영어 닉네임 제조기 무료 - 롤, 배그, 발로란트용 강렬한 닉네임 AI 생성",
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
         "게임 닉네임 영어로", "게임 영어 아이디", "게임 이름 추천",
     ],
     alternates: {
-        canonical: "https://irumlab.com/naming/english/game",
+        canonical: absoluteUrl("/naming/english/game"),
     },
     openGraph: {
         title: "게임 영어 닉네임 제조기 무료 - 롤, 배그, 발로란트용 강렬한 닉네임",
         description:
             "롤, 배그, 발로란트 등 게임용 강렬한 영어 닉네임을 AI가 즉시 만들어 드립니다. 무료로 지금 바로 제조하세요.",
-        url: "https://irumlab.com/naming/english/game",
+        url: absoluteUrl("/naming/english/game"),
         type: "website",
     },
 };
