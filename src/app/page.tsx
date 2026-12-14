@@ -1,6 +1,12 @@
 import Header from "@/components/Header";
 import FAQ from "@/components/FAQ";
 import { OrganizationJsonLd, WebApplicationJsonLd, FAQJsonLd } from "@/components/JsonLd";
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  ...canonical("/"),
+};
 import Link from "next/link";
 import { Sparkles, Globe, Rocket, ChevronRight, Star, ShieldCheck, Zap, BookOpen, Calendar, Heart } from "lucide-react";
 import { getAllPosts } from "@/lib/blog-data";
@@ -203,7 +209,7 @@ export default function Home() {
             성명학(姓名學) 가이드: 운명을 바꾸는 이름의 힘
           </h3>
           <p style={{ marginBottom: '10px' }}>
-            사주(四柱)가 태어날 때 정해지는 '선천적인 그릇'이라면, 이름은 그 그릇에 무엇을 담을지 결정하는 '후천적인 노력'입니다.
+            사주(四柱)가 태어날 때 정해지는 &lsquo;선천적인 그릇&rsquo;이라면, 이름은 그 그릇에 무엇을 담을지 결정하는 &lsquo;후천적인 노력&rsquo;입니다.
             성명학은 단순한 통계가 아닌, <strong>소리의 파장(음령오행)</strong>, <strong>한자의 뜻(자원오행)</strong>,
             그리고 <strong>수리적인 조화(원형이정)</strong>를 통해 사주의 불균형을 조절하는 학문입니다.
           </p>

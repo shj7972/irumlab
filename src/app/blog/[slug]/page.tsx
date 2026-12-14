@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import { getPostBySlug, getAllPosts } from "@/lib/blog-data";
 import { Calendar, Clock, ArrowLeft, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
+import { canonical, absoluteUrl } from "@/lib/seo";
 
 export function generateStaticParams() {
     return getAllPosts().map((post) => ({
@@ -20,9 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
         title: post.title,
         description: post.description,
         keywords: post.tags,
+        ...canonical(`/blog/${post.slug}`),
         openGraph: {
             title: `${post.title} | 이룸랩`,
             description: post.description,
+            url: absoluteUrl(`/blog/${post.slug}`),
             type: "article",
             publishedTime: post.date,
         },

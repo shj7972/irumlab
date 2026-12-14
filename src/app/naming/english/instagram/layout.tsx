@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
     title: "인스타그램 영어 닉네임 추천 - 감성적이고 예쁜 영어 이름 AI 생성기",
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
         "인스타그램 이름 추천", "인스타 아이디 추천", "영어 이름 예쁜 것",
     ],
     alternates: {
-        canonical: "https://irumlab.com/naming/english/instagram",
+        canonical: absoluteUrl("/naming/english/instagram"),
     },
     openGraph: {
         title: "인스타그램 영어 닉네임 추천 - 감성적이고 예쁜 영어 이름 AI 생성기",
         description:
             "인스타그램에 딱 맞는 감성적인 영어 닉네임을 AI가 즉시 추천. Luna, Velvet, Aurora 스타일의 예쁜 영어 이름 무료 생성.",
-        url: "https://irumlab.com/naming/english/instagram",
+        url: absoluteUrl("/naming/english/instagram"),
         type: "website",
     },
 };

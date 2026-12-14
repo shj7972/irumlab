@@ -3,11 +3,14 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import { getAllPosts } from "@/lib/blog-data";
 import { Calendar, Clock, ChevronRight, BookOpen } from "lucide-react";
+import { canonical, absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
     title: "작명 블로그 - 이름 짓기 꿀팁과 트렌드",
     description: "아기 이름 트렌드, 사주오행 작명법, 브랜드 네이밍 전략까지. 이름에 관한 모든 것을 알려드립니다.",
+    ...canonical("/blog"),
     openGraph: {
+        url: absoluteUrl("/blog"),
         title: "작명 블로그 - 이름 짓기 꿀팁과 트렌드 | 이룸랩",
         description: "아기 이름 트렌드, 사주오행 작명법, 브랜드 네이밍 전략까지.",
     },

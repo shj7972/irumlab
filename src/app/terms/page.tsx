@@ -1,4 +1,12 @@
 import React from 'react';
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
+
+export const metadata: Metadata = {
+    title: "이용약관",
+    description: "이룸랩 서비스 이용 조건, 책임의 한계, 유료 서비스와 환불 기준을 안내합니다.",
+    ...canonical("/terms"),
+};
 
 export default function TermsPage() {
     return (

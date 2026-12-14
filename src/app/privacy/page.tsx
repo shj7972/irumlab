@@ -1,4 +1,12 @@
 import React from 'react';
+import type { Metadata } from "next";
+import { canonical } from "@/lib/seo";
+
+export const metadata: Metadata = {
+    title: "개인정보처리방침",
+    description: "이룸랩이 수집하는 정보와 쿠키·광고 식별자 처리, 이용자의 권리를 안내합니다.",
+    ...canonical("/privacy"),
+};
 
 export default function PrivacyPage() {
     return (

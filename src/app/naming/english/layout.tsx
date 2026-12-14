@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/seo";
 import { EnglishNamingJsonLd, HowToJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
         "영어 닉네임 짓기", "영어 닉네임 뭐가 좋을까",
     ],
     alternates: {
-        canonical: "https://irumlab.com/naming/english",
+        canonical: absoluteUrl("/naming/english"),
     },
     openGraph: {
         title: "영어 닉네임 제조기 무료 - AI가 즉시 만들어주는 게임·인스타·유튜브 닉네임",
         description:
             "나만의 영어 닉네임을 AI가 즉시 만들어 드립니다. 게임, 인스타그램, 유튜브 등 플랫폼별 맞춤 닉네임 무료 제조. 남자·여자·귀여운·멋있는 닉네임 모두 OK.",
-        url: "https://irumlab.com/naming/english",
+        url: absoluteUrl("/naming/english"),
         type: "website",
     },
 };
@@ -49,7 +50,7 @@ export default function EnglishNamingLayout({
                 items={[
                     { name: "홈", url: "https://irumlab.com" },
                     { name: "작명 서비스", url: "https://irumlab.com/naming" },
-                    { name: "영어 닉네임 제조기", url: "https://irumlab.com/naming/english" },
+                    { name: "영어 닉네임 제조기", url: absoluteUrl("/naming/english") },
                 ]}
             />
             {children}

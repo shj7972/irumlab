@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { absoluteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
     title: "유튜브 채널명 추천 - 기억에 남는 영어 유튜브 닉네임 AI 생성기",
@@ -11,13 +12,13 @@ export const metadata: Metadata = {
         "유튜버 이름 추천", "유튜브 이름 짓기",
     ],
     alternates: {
-        canonical: "https://irumlab.com/naming/english/youtube",
+        canonical: absoluteUrl("/naming/english/youtube"),
     },
     openGraph: {
         title: "유튜브 채널명 추천 - 기억에 남는 영어 유튜브 닉네임 AI 생성기",
         description:
             "유튜브 채널명을 AI가 즉시 추천. 검색이 잘 되고 구독자가 기억하기 쉬운 영어 유튜브 닉네임 무료 생성.",
-        url: "https://irumlab.com/naming/english/youtube",
+        url: absoluteUrl("/naming/english/youtube"),
         type: "website",
     },
 };
