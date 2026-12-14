@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
+import ContactForm from "@/components/ContactForm";
 import { canonical } from "@/lib/seo";
 import {
     MessageSquare,
     Bug,
     Handshake,
     ExternalLink,
-    ShieldAlert,
     Clock,
     CheckCircle2,
     ChevronRight,
@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
     title: "문의하기 - 서비스 문의·오류 제보·제휴 안내",
     description:
-        "이룸랩 서비스 이용 문의, 오류 제보, 제휴 문의 접수 방법을 안내합니다. 현재 접수 창구는 공개 이슈 트래커이며, 전용 이메일은 준비 중입니다.",
+        "이룸랩 서비스 이용 문의, 오류 제보, 제휴 문의를 페이지에서 바로 접수할 수 있습니다. 스팸 방지 문의 폼으로 접수하며 영업일 기준으로 답변드립니다.",
     ...canonical("/contact"),
     openGraph: {
         title: "문의하기 - 서비스 문의·오류 제보·제휴 안내",
@@ -24,9 +24,8 @@ export const metadata: Metadata = {
     },
 };
 
-/** 공개 저장소 이슈 트래커 — 저장소에 별도 문의 채널이 없어 현재 접수 창구로 사용한다. */
+/** 보조 접수 창구 — 폼 전송이 실패한 경우에만 안내한다. */
 const ISSUE_NEW_URL = "https://github.com/shj7972/irumlab/issues/new";
-const ISSUE_LIST_URL = "https://github.com/shj7972/irumlab/issues";
 
 const CATEGORIES = [
     {
@@ -71,56 +70,36 @@ export default function ContactPage() {
                         </span>
                         <h1 className="text-3xl font-serif font-bold mb-3">문의하기</h1>
                         <p className="text-blue-100 text-sm leading-relaxed break-keep">
-                            서비스 이용, 오류 제보, 제휴 제안을 받고 있습니다. 아래 접수 창구로 남겨주시면
-                            확인 후 순차적으로 답변드립니다.
+                            서비스 이용, 오류 제보, 제휴 제안을 이 페이지에서 바로 보내실 수 있습니다.
+                            남겨주신 이메일로 확인 후 순차적으로 답변드립니다.
                         </p>
                     </div>
                 </section>
 
                 <div className="max-w-2xl mx-auto px-5 py-10 space-y-10">
-                    {/* 접수 창구 */}
-                    <section className="rounded-2xl border-2 border-brand-navy/15 bg-white p-6">
-                        <h2 className="text-lg font-bold text-gray-900 mb-2">현재 접수 창구</h2>
-                        <p className="text-sm text-gray-700 leading-relaxed break-keep mb-4">
-                            이룸랩은 별도 고객센터 전화를 운영하지 않습니다. 문의는 공개 이슈 트래커로 접수하며,
-                            담당자가 확인한 뒤 같은 스레드에 답변을 남깁니다. 다른 이용자에게도 도움이 되는
-                            질문이라면 공개로 남겨두고 있습니다.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-2">
-                            <a
-                                href={ISSUE_NEW_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3 text-sm font-bold text-white hover:bg-blue-900 transition-colors"
-                            >
-                                <ExternalLink size={14} /> 새 문의 남기기
-                            </a>
-                            <a
-                                href={ISSUE_LIST_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-3 text-sm font-bold text-gray-700 hover:border-brand-navy/40 transition-colors"
-                            >
-                                접수된 문의 보기
-                            </a>
-                        </div>
-                        <div className="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3">
-                            <ShieldAlert size={16} className="text-amber-600 shrink-0 mt-0.5" />
-                            <p className="text-xs text-amber-900 leading-relaxed break-keep">
-                                접수 창구는 공개되어 있습니다. <strong>주민등록번호, 카드번호, 계좌번호, 비밀번호</strong>
-                                같은 민감한 정보는 절대 적지 마세요. 개인정보가 필요한 문의는 본문에 &ldquo;개인정보
-                                포함&rdquo;이라고만 남겨주시면 별도 방법을 안내드립니다.
-                            </p>
-                        </div>
+                    {/* 접수 폼 */}
+                    <ContactForm />
+
+                    {/* 체크리스트 */}
+                    <section className="rounded-2xl bg-brand-gray p-6">
+                        <h2 className="text-lg font-bold text-gray-900 mb-3">문의에 함께 적어주세요</h2>
+                        <ul className="space-y-2">
+                            {CHECKLIST.map((item) => (
+                                <li key={item} className="flex gap-2 text-sm text-gray-700 leading-relaxed break-keep">
+                                    <CheckCircle2 size={15} className="text-brand-navy shrink-0 mt-0.5" />
+                                    <span>{item}</span>
+                                </li>
+                            ))}
+                        </ul>
                         <p className="mt-3 text-xs text-gray-500 leading-relaxed break-keep">
-                            전용 이메일 주소는 준비 중입니다. 개설되면 이 페이지에 주소와 접수 양식을 함께
-                            안내드리겠습니다.
+                            이 항목들이 있으면 한 번에 확인이 끝나는 경우가 많습니다. 반대로 개인 식별 정보는
+                            필요한 부분만 적어 주세요.
                         </p>
                     </section>
 
                     {/* 문의 유형 */}
                     <section>
-                        <h2 className="text-xl font-serif font-bold text-gray-900 mb-1">문의 유형</h2>
+                        <h2 className="text-xl font-serif font-bold text-gray-900 mb-1">문의 유형별 준비 자료</h2>
                         <p className="text-sm text-gray-500 mb-4">어떤 내용인지에 따라 준비할 자료가 다릅니다.</p>
                         <div className="space-y-3">
                             {CATEGORIES.map((c) => (
@@ -143,23 +122,6 @@ export default function ContactPage() {
                         </div>
                     </section>
 
-                    {/* 체크리스트 */}
-                    <section className="rounded-2xl bg-brand-gray p-6">
-                        <h2 className="text-lg font-bold text-gray-900 mb-3">문의에 함께 적어주세요</h2>
-                        <ul className="space-y-2">
-                            {CHECKLIST.map((item) => (
-                                <li key={item} className="flex gap-2 text-sm text-gray-700 leading-relaxed break-keep">
-                                    <CheckCircle2 size={15} className="text-brand-navy shrink-0 mt-0.5" />
-                                    <span>{item}</span>
-                                </li>
-                            ))}
-                        </ul>
-                        <p className="mt-3 text-xs text-gray-500 leading-relaxed break-keep">
-                            이 항목들이 있으면 한 번에 확인이 끝나는 경우가 많습니다. 반대로 개인 식별 정보는
-                            필요한 부분만 적어 주세요.
-                        </p>
-                    </section>
-
                     {/* 답변 안내 */}
                     <section className="rounded-2xl border border-gray-200 bg-white p-6">
                         <div className="flex items-center gap-2 mb-2">
@@ -167,9 +129,9 @@ export default function ContactPage() {
                             <h2 className="text-lg font-bold text-gray-900">답변까지 걸리는 시간</h2>
                         </div>
                         <p className="text-sm text-gray-700 leading-relaxed break-keep">
-                            접수 순서대로 확인하며, 보통 영업일 기준 며칠 안에 답변을 남깁니다. 원인 확인에
-                            시간이 필요한 오류는 진행 상황을 먼저 알려드리고, 해결되면 같은 스레드에 정리해
-                            둡니다. 주말·공휴일에는 답변이 늦어질 수 있습니다.
+                            접수 순서대로 확인하며, 보통 영업일 기준 며칠 안에 적어주신 이메일로 답변드립니다.
+                            원인 확인에 시간이 필요한 오류는 진행 상황을 먼저 알려드리고, 해결되면 정리해서
+                            다시 보내드립니다. 주말·공휴일에는 답변이 늦어질 수 있습니다.
                         </p>
                         <p className="mt-3 text-xs text-gray-500 leading-relaxed break-keep">
                             결제·환불 조건은{" "}
@@ -181,6 +143,22 @@ export default function ContactPage() {
                                 개인정보처리방침
                             </Link>
                             에 정리되어 있습니다. 문의 전에 한 번 확인해 보시면 답을 더 빨리 찾으실 수 있습니다.
+                        </p>
+                    </section>
+
+                    {/* 보조 접수 창구 */}
+                    <section className="rounded-2xl border border-gray-200 bg-white/60 p-4">
+                        <p className="text-xs text-gray-500 leading-relaxed break-keep">
+                            폼 전송이 계속 실패하거나 공개로 논의하고 싶은 내용이라면{" "}
+                            <a
+                                href={ISSUE_NEW_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-brand-navy underline underline-offset-2"
+                            >
+                                GitHub 이슈 <ExternalLink size={11} />
+                            </a>
+                            로도 남기실 수 있습니다. 이슈는 공개되므로 개인정보는 적지 마세요.
                         </p>
                     </section>
 

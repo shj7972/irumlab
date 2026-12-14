@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>문의 접수</title>
+  </head>
+  <body>
+    <!--
+      Netlify Forms 감지용 정적 폼입니다.
+      Next.js 정적 export(out/)만으로 배포하면 Netlify가 React가 그리는 폼을 감지하지 못하므로,
+      같은 이름(contact)의 폼을 이 파일에 두어 빌드 시점에 폼 정의를 등록시킵니다.
+      실제 접수는 /contact 페이지의 폼 컴포넌트가 이 경로로 POST 합니다.
+      이 페이지는 사용자에게 노출되지 않으며 검색엔진에도 색인되지 않습니다.
+    -->
+    <main>
+      <h1>문의 접수</h1>
+      <p>이 페이지는 문의 폼 접수용입니다. 문의는 <a href="/contact/">문의하기</a> 페이지에서 남겨주세요.</p>
+
+      <form
+        name="contact"
+        method="POST"
+        action="/__forms.html"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+
+        <p hidden>
+          <label>이 항목은 비워 두세요. <input name="bot-field" /></label>
+        </p>
+
+        <p>
+          <label for="name">이름 또는 닉네임</label>
+          <input id="name" type="text" name="name" maxlength="40" required />
+        </p>
+
+        <p>
+          <label for="email">회신받을 이메일</label>
+          <input id="email" type="email" name="email" maxlength="120" required />
+        </p>
+
+        <p>
+          <label for="inquiryType">문의 유형</label>
+          <select id="inquiryType" name="inquiryType" required>
+            <option value="">선택해 주세요</option>
+            <option value="bug">오류 제보</option>
+            <option value="service">서비스 이용 문의</option>
+            <option value="etc">기타</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="message">문의 내용</label>
+          <textarea id="message" name="message" rows="7" maxlength="2000" required></textarea>
+        </p>
+
+        <p>
+          <label>
+            <input type="checkbox" name="consent" value="yes" />
+            답변을 위한 이름·이메일 수집·이용에 동의합니다.
+          </label>
+        </p>
+
+        <p>
+          <button type="submit">문의 보내기</button>
+        </p>
+      </form>
+    </main>
+  </body>
+</html>
