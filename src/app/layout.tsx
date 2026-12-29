@@ -53,10 +53,7 @@ export const metadata: Metadata = {
 
 import Script from "next/script";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import BannerExchange from "@/components/BannerExchange";
-import KakaoAdFit from "@/components/KakaoAdFit";
-import KakaoAdFitSticky from "@/components/KakaoAdFitSticky";
-import KakaoAdFitSidebarPC from "@/components/KakaoAdFitSidebarPC";
+import { BottomAdSlot, SidebarAdSlot, StickyAdSlot } from "@/components/AdSlots";
 import Footer from "@/components/Footer";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 
@@ -98,21 +95,14 @@ export default function RootLayout({
             <div className="flex-grow pb-[108px] md:pb-0">
               {children}
             </div>
-            <KakaoAdFit />
-            <BannerExchange />
+            <BottomAdSlot />
             <Footer />
           </div>
-          {/* PC 전용 우측 사이드바 광고 (2xl: 1536px 이상에서만 표시) */}
-          <aside className="hidden 2xl:flex flex-col gap-4 shrink-0 w-[316px] sticky top-24 self-start">
-            <KakaoAdFitSidebarPC
-              adUnit="DAN-VO1F14uCGwl5bwdp"
-              adWidth="300"
-              adHeight="250"
-            />
-          </aside>
+          {/* PC 전용 우측 사이드바 광고 (정책·안내 페이지 제외) */}
+          <SidebarAdSlot />
         </div>
-        {/* 모바일 하단 고정 광고 배너 (320x100) */}
-        <KakaoAdFitSticky adUnit="DAN-49Y2jYXPDMcFaJr7" adWidth="320" adHeight="100" />
+        {/* 모바일 하단 고정 광고 배너 (정책·안내 페이지 제외) */}
+        <StickyAdSlot />
       </body>
     </html>
   );

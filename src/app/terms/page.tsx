@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from "next";
+import Header from "@/components/Header";
 import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -10,8 +11,10 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
     return (
-        <main className="max-w-screen-md mx-auto px-6 py-12 prose prose-sm">
-            <h1 className="text-2xl font-bold mb-6">이용약관</h1>
+        <div className="min-h-screen bg-white flex flex-col">
+            <Header />
+            <main className="max-w-screen-md mx-auto px-6 py-12 prose prose-sm flex-1">
+                <h1 className="text-2xl font-bold mb-6">이용약관</h1>
 
             <h3 className="text-xl font-bold mt-6 mb-2">1. 목적</h3>
             <p>본 약관은 이룸랩(Irum Lab)이 제공하는 모든 서비스의 이용 조건 및 절차에 관한 사항을 규정함을 목적으로 합니다.</p>
@@ -32,6 +35,7 @@ export default function TermsPage() {
             <p>회사는 운영상 필요에 따라 서비스의 내용을 변경하거나 중단할 수 있습니다.</p>
 
             <p className="mt-8 text-gray-500">시행일자: 2026년 9월 9일</p>
-        </main>
+            </main>
+        </div>
     );
 }

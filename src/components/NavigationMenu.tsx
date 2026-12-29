@@ -86,7 +86,7 @@ export default function NavigationMenu() {
 
                                 <div className="p-6 bg-gray-50 border-t border-gray-100">
                                     <p className="text-xs text-gray-400 text-center leading-relaxed">
-                                        © 2024 AI Naming Lab.<br />
+                                        © 2026 이룸랩 (Irum Lab).<br />
                                         All rights reserved.
                                     </p>
                                 </div>

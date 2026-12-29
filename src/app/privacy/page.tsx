@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Metadata } from "next";
+import Header from "@/components/Header";
 import { canonical } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -10,8 +11,10 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
     return (
-        <main className="max-w-screen-md mx-auto px-6 py-12 prose prose-sm">
-            <h1 className="text-2xl font-bold mb-6">개인정보처리방침</h1>
+        <div className="min-h-screen bg-white flex flex-col">
+            <Header />
+            <main className="max-w-screen-md mx-auto px-6 py-12 prose prose-sm flex-1">
+                <h1 className="text-2xl font-bold mb-6">개인정보처리방침</h1>
             <p>이룸랩(Irum Lab)은 사용자의 개인정보를 소중히 다루며, 관련 법령을 준수합니다.</p>
 
             <h3 className="text-xl font-bold mt-6 mb-2">1. 수집하는 개인정보 항목</h3>
@@ -29,6 +32,7 @@ export default function PrivacyPage() {
             <p>이룸랩은 사용자의 정보를 철저히 보호하며 제3자에게 제공하거나 판매하지 않습니다.</p>
 
             <p className="mt-8 text-gray-500">시행일자: 2026년 1월 20일</p>
-        </main>
+            </main>
+        </div>
     );
 }

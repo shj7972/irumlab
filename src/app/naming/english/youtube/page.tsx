@@ -128,6 +128,10 @@ export default function YoutubeEnglishNamingPage() {
                 <section className="mb-8">
                     <h2 className="text-sm font-bold text-gray-700 mb-3">관련 서비스</h2>
                     <div className="space-y-2">
+                        <Link href="/blog/youtube-channel-name-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-red-200 transition-all group">
+                            <span className="text-sm font-bold text-gray-700 group-hover:text-red-500">유튜브 채널명 짓기 &amp; 핸들 규칙 가이드</span>
+                            <ChevronRight size={16} className="text-gray-300 group-hover:text-red-400" />
+                        </Link>
                         <Link href="/naming/english" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-red-200 transition-all group">
                             <span className="text-sm font-bold text-gray-700 group-hover:text-red-500">전체 영어 닉네임 제조기</span>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-red-400" />

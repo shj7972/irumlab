@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { User, Sparkles, Gamepad2, Instagram, Youtube, Hash, Zap, Heart, Monitor, BookOpen, ChevronRight, TrendingUp } from "lucide-react";
+import { User, Sparkles, Gamepad2, Instagram, Youtube, Hash, Zap, Heart, Monitor, BookOpen, ChevronRight } from "lucide-react";
 
 const PLATFORMS = [
     { id: "game", label: "게임", icon: Gamepad2, desc: "롤, 배그, 발로란트 등" },
@@ -77,14 +77,6 @@ export default function EnglishNamingPage() {
             <Header />
 
             <main className="flex-1 flex flex-col px-6 py-8 pb-32 max-w-[480px] mx-auto w-full">
-                {/* 소셜 증거 배너 */}
-                <div className="flex items-center gap-2 bg-purple-50 border border-purple-100 rounded-xl px-4 py-2.5 mb-6">
-                    <TrendingUp size={15} className="text-purple-500 shrink-0" />
-                    <p className="text-xs text-purple-700 font-medium">
-                        오늘 <span className="font-bold">1,200명 이상</span>이 영어 닉네임을 만들었어요 🔥
-                    </p>
-                </div>
-
                 <div className="mb-8">
                     <span className="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold mb-2">
                         Advanced Creator
@@ -267,35 +259,35 @@ export default function EnglishNamingPage() {
                         <Link href="/blog/game-english-nickname-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-purple-200 transition-all group">
                             <div>
                                 <span className="text-[10px] font-bold text-purple-600 block mb-0.5">게임 닉네임</span>
-                                <span className="text-sm font-bold text-gray-800 group-hover:text-purple-600 transition-colors">게임 영어 닉네임 제조기로 만드는 강렬한 닉네임 200선</span>
+                                <span className="text-sm font-bold text-gray-800 group-hover:text-purple-600 transition-colors">게임 영어 닉네임 짓는 법: 장르별 추천 스타일과 플랫폼 규칙 비교</span>
                             </div>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-purple-500 shrink-0 ml-2" />
                         </Link>
                         <Link href="/blog/instagram-english-nickname-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-pink-200 transition-all group">
                             <div>
                                 <span className="text-[10px] font-bold text-pink-500 block mb-0.5">인스타그램 닉네임</span>
-                                <span className="text-sm font-bold text-gray-800 group-hover:text-pink-500 transition-colors">인스타그램 영어 닉네임 추천: 감성적이고 세련된 영어 이름 모음</span>
+                                <span className="text-sm font-bold text-gray-800 group-hover:text-pink-500 transition-colors">인스타그램 영어 닉네임 추천: 감성 스타일과 핸들·표시 이름 설정법</span>
                             </div>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-pink-400 shrink-0 ml-2" />
                         </Link>
                         <Link href="/blog/lol-nickname-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-indigo-200 transition-all group">
                             <div>
                                 <span className="text-[10px] font-bold text-indigo-600 block mb-0.5">롤 닉네임</span>
-                                <span className="text-sm font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">롤 영어 닉네임 추천 150선: 포지션별 LoL 아이디 모음</span>
+                                <span className="text-sm font-bold text-gray-800 group-hover:text-indigo-600 transition-colors">롤 영어 닉네임 추천 모음: 포지션별 LoL 아이디와 Riot ID 규칙</span>
                             </div>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-indigo-400 shrink-0 ml-2" />
                         </Link>
                         <Link href="/blog/valorant-nickname-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-red-200 transition-all group">
                             <div>
                                 <span className="text-[10px] font-bold text-red-500 block mb-0.5">발로란트 닉네임</span>
-                                <span className="text-sm font-bold text-gray-800 group-hover:text-red-500 transition-colors">발로란트 닉네임 추천: 에이전트별 영어 아이디 150선</span>
+                                <span className="text-sm font-bold text-gray-800 group-hover:text-red-500 transition-colors">발로란트 닉네임 추천 모음: 에이전트별 영어 아이디와 Riot ID 규칙</span>
                             </div>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-red-400 shrink-0 ml-2" />
                         </Link>
                         <Link href="/blog/pubg-nickname-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-amber-200 transition-all group">
                             <div>
                                 <span className="text-[10px] font-bold text-amber-600 block mb-0.5">배그 닉네임</span>
-                                <span className="text-sm font-bold text-gray-800 group-hover:text-amber-600 transition-colors">배틀그라운드 닉네임 추천 150선: 쿨한 배그 영어 아이디</span>
+                                <span className="text-sm font-bold text-gray-800 group-hover:text-amber-600 transition-colors">배틀그라운드 닉네임 추천 모음: 쿨한 배그 영어 아이디와 규칙</span>
                             </div>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-amber-400 shrink-0 ml-2" />
                         </Link>
