@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/Header";
-import { getPostBySlug, getAllPosts } from "@/lib/blog-data";
+import { getPostBySlug, getAllPosts, getRelatedPosts, getToolCtaForPost } from "@/lib/blog-data";
 import { Calendar, Clock, ArrowLeft, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
 import { canonical, absoluteUrl } from "@/lib/seo";
@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             url: absoluteUrl(`/blog/${post.slug}`),
             type: "article",
             publishedTime: post.date,
+            modifiedTime: post.updatedAt ?? post.date,
         },
     };
 }
@@ -37,7 +38,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     const post = getPostBySlug(slug);
     if (!post) notFound();
 
-    const allPosts = getAllPosts().filter(p => p.slug !== slug).slice(0, 2);
+    const relatedPosts = getRelatedPosts(slug, 3);
+    const toolCta = getToolCtaForPost(post);
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col">
@@ -62,11 +64,16 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             {post.title}
                         </h1>
 
-                        <div className="flex items-center gap-4 text-blue-200 text-xs">
+                        <div className="flex flex-wrap items-center gap-4 text-blue-200 text-xs">
                             <div className="flex items-center gap-1">
                                 <Calendar size={12} />
-                                <span>{post.date}</span>
+                                <span>작성 {post.date}</span>
                             </div>
+                            {post.updatedAt && (
+                                <div className="flex items-center gap-1">
+                                    <span>수정 {post.updatedAt}</span>
+                                </div>
+                            )}
                             <div className="flex items-center gap-1">
                                 <Clock size={12} />
                                 <span>{post.readingTime}분 읽기</span>
@@ -100,28 +107,28 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         ))}
                     </div>
 
-                    {/* CTA */}
+                    {/* Topic-matched Tool CTA */}
                     <div className="mt-8 bg-gradient-to-br from-brand-navy to-blue-900 text-white rounded-2xl p-6 text-center">
                         <Sparkles size={24} className="mx-auto mb-3 text-brand-gold" />
-                        <h3 className="font-bold text-lg mb-2">AI로 이름 지어보기</h3>
+                        <h3 className="font-bold text-lg mb-2">{toolCta.title}</h3>
                         <p className="text-blue-200 text-sm mb-4">
-                            사주 분석부터 트렌디한 이름 추천까지, 3초 만에 확인하세요.
+                            {toolCta.description}
                         </p>
                         <Link
-                            href="/naming"
+                            href={toolCta.href}
                             className="inline-flex items-center gap-2 bg-brand-gold text-brand-navy font-bold py-3 px-6 rounded-xl text-sm hover:bg-yellow-400 transition-colors"
                         >
                             <Sparkles size={16} />
-                            <span>무료로 작명하기</span>
+                            <span>{toolCta.buttonLabel}</span>
                         </Link>
                     </div>
 
                     {/* Related Posts */}
-                    {allPosts.length > 0 && (
+                    {relatedPosts.length > 0 && (
                         <div className="mt-10">
                             <h3 className="font-bold text-gray-900 mb-4">관련 글</h3>
                             <div className="space-y-3">
-                                {allPosts.map(p => (
+                                {relatedPosts.map(p => (
                                     <Link
                                         key={p.slug}
                                         href={`/blog/${p.slug}`}

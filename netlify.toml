@@ -6,3 +6,120 @@
 # 이전의 `/* -> /404.html 404` 규칙은 없는 경로를 404로 처리하는 용도였지만,
 # /contact 문의 폼이 보내는 POST(/__forms.html)까지 가로채 Netlify Forms 접수를 404로
 # 떨어뜨렸기 때문에 제거했다. 자동 404.html 처리로 방문자 동작은 동일하다.
+
+# ── 롱테일 가이드 18개 정리 → 대응 도구/블로그 301 리다이렉트 ──
+[[redirects]]
+  from = "/naming/english/guide/cool-game-nickname"
+  to = "/naming/english/game/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/random-game-nickname"
+  to = "/naming/english/game/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/minecraft-english-nickname"
+  to = "/naming/english/game/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/discord-english-name"
+  to = "/naming/english/game/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/lol-nickname-english-cool"
+  to = "/blog/lol-nickname-ideas/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/battleground-english-nickname"
+  to = "/blog/pubg-nickname-ideas/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/valorant-english-nickname"
+  to = "/blog/valorant-nickname-ideas/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/aesthetic-instagram-nickname"
+  to = "/naming/english/instagram/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/funny-instagram-nickname"
+  to = "/naming/english/instagram/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/aesthetic-cute-nickname"
+  to = "/naming/english/instagram/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/couple-english-nickname"
+  to = "/naming/english/instagram/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/youtube-name-generator"
+  to = "/naming/english/youtube/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/company-english-name-generator"
+  to = "/naming/brand/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/boy-english-nickname"
+  to = "/blog/nickname-for-boys/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/girl-english-nickname"
+  to = "/blog/nickname-for-girls/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/cute-nickname-generator"
+  to = "/naming/english/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/nickname-maker-site"
+  to = "/naming/english/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/kakaotalk-english-name"
+  to = "/naming/english/"
+  status = 301
+
+[[redirects]]
+  from = "/naming/english/guide/*"
+  to = "/naming/english/"
+  status = 301
+
+# ── 중복 블로그 4편 통합 → 대표 글 301 리다이렉트 ──
+[[redirects]]
+  from = "/blog/how-to-change-name"
+  to = "/blog/court-name-change-electronic-litigation/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/saju-yongsin-hanja-naming-guide"
+  to = "/blog/saju-ohaeng-naming-guide/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/baby-name-2026-boy"
+  to = "/blog/2026-baby-name-trends/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/brand-naming-success-tips"
+  to = "/blog/brand-name-generator-guide/"
+  status = 301

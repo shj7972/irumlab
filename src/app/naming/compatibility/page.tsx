@@ -49,7 +49,13 @@ export default function CompatibilityPage() {
                     <h2 className="font-bold text-gray-800">자주 묻는 질문</h2>
                     <p className="text-xs"><strong>Q. 이름 궁합은 정확한가요?</strong><br />전통 성명학 이론을 알고리즘화한 결과로, 재미와 참고용으로 활용하시면 좋습니다. 계산 오류가 없어 사람이 계산하는 것보다 일관성 있습니다.</p>
                     <p className="text-xs"><strong>Q. 궁합이 나쁘게 나오면 어떻게 하죠?</strong><br />궁합은 관계의 하나의 참고 지표일 뿐입니다. 다만 이름을 새로 짓는다면 오행 균형을 고려한 <a href="/naming" className="text-pink-600 underline">AI 작명</a>으로 개선할 수 있습니다.</p>
-                    <p className="text-xs"><strong>Q. 커플 말고 다른 관계도 볼 수 있나요?</strong><br />네, 부모-자녀, 형제, 친구, 사비 관계 등 어떤 두 이름이든 분석 가능합니다.</p>
+                    <p className="text-xs"><strong>Q. 커플 말고 다른 관계도 볼 수 있나요?</strong><br />네, 부모-자녀, 형제, 친구, 동료 관계 등 어떤 두 이름이든 분석 가능합니다.</p>
+
+                    <h2 className="font-bold text-gray-800">관련 성명학 가이드</h2>
+                    <ul className="space-y-1 list-disc list-inside text-xs">
+                        <li><a href="/blog/saju-ohaeng-naming-guide" className="text-pink-600 underline">사주오행과 용신 한자 작명 실전 가이드</a></li>
+                        <li><a href="/blog/korean-name-meaning" className="text-pink-600 underline">내 이름 한자 뜻 풀이 완벽 가이드</a></li>
+                    </ul>
                 </section>
 
             </main>

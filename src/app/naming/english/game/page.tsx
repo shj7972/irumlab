@@ -140,7 +140,7 @@ export default function GameEnglishNamingPage() {
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-purple-500" />
                         </Link>
                         <Link href="/blog/game-english-nickname-ideas" className="flex items-center justify-between bg-white rounded-xl p-4 border border-gray-100 hover:border-purple-200 transition-all group">
-                            <span className="text-sm font-bold text-gray-700 group-hover:text-purple-600">게임 영어 닉네임 200선 블로그</span>
+                            <span className="text-sm font-bold text-gray-700 group-hover:text-purple-600">게임 영어 닉네임 짓는 법 &amp; 플랫폼 규칙 가이드</span>
                             <ChevronRight size={16} className="text-gray-300 group-hover:text-purple-500" />
                         </Link>
                     </div>

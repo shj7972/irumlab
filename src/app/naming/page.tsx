@@ -48,8 +48,8 @@ export default function NamingPage() {
 
                     <h2 className="font-bold text-gray-800">이런 분들이 이용하고 있습니다</h2>
                     <ul className="space-y-1 list-disc list-inside text-xs">
-                        <li>태어난 아기의 사주에 맞는 이름을 짓고 싶은 부모님</li>
-                        <li>개명을 고민하며 새 이름 후보를 찾는 분 — <a href="/blog/how-to-change-name" className="text-brand-navy underline">개명 절차 가이드</a>도 참고하세요</li>
+                        <li>태어난 아기의 사주에 맞는 이름을 짓고 싶은 부모님 — <a href="/blog/saju-ohaeng-naming-guide" className="text-brand-navy underline">사주오행·용신 한자 작명 가이드</a>와 <a href="/blog/2026-baby-name-trends" className="text-brand-navy underline">2026 아기 이름 트렌드</a> 참고</li>
+                        <li>개명을 고민하며 새 이름 후보를 찾는 분 — <a href="/blog/court-name-change-electronic-litigation" className="text-brand-navy underline">가정법원 개명 전자소송 실무 가이드</a> 참고</li>
                         <li>이름 궁합이 궁금한 예비 부부나 커플 — <a href="/naming/compatibility" className="text-brand-navy underline">이름 궁합 분석</a> 바로가기</li>
                     </ul>
 

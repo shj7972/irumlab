@@ -223,8 +223,6 @@ export default function BrandNamingPage() {
                         )}
                     </AnimatePresence>
                 </div>
-            </main>
-
 
                 {/* SEO 콘텐츠 */}
                 <section className="mt-10 mb-7 bg-gray-50 rounded-2xl p-5 text-sm text-gray-600 leading-relaxed space-y-3">
@@ -239,13 +237,19 @@ export default function BrandNamingPage() {
                         <li><strong>식품/건기식</strong>: 원료·성분 힌트 + 신뢰 단어 조합</li>
                     </ul>
 
-                    <h2 className="font-bold text-gray-800">도메인 확보 순서</h2>
-                    <p className="text-xs">이름 후보 생성 → 도메인 검색(.com → .kr) → SNS 핸들 확인 → KIPRIS 상표 검색. 도메인이 점유 중이면 하이픈보다는 Get/Go/Try 접두나 단어 변형이 안전합니다. <a href="/blog/brand-name-generator-guide" className="text-indigo-600 underline">브랜드 네이밍 가이드 전체 보기 →</a></p>
+                    <h2 className="font-bold text-gray-800">도메인·상표 확보 순서와 실무 가이드</h2>
+                    <p className="text-xs">이름 후보 생성 → KIPRIS 상표 검색 → 도메인 검색(.com → .kr) → SNS 핸들 확인 순서가 안전합니다.</p>
+                    <ul className="space-y-1 list-disc list-inside text-xs">
+                        <li><a href="/blog/brand-name-generator-guide" className="text-indigo-600 underline">브랜드 이름 짓는 법: 업종별 공식·체크리스트</a></li>
+                        <li><a href="/blog/brand-trademark-kipris-domain" className="text-indigo-600 underline">창업 브랜드 상표권: 키프리스 조회부터 도메인 선점까지 실무 순서</a></li>
+                        <li><a href="/blog/company-name-ideas" className="text-indigo-600 underline">회사 이름 짓기: 업종별 사명과 등기·상표 확인 절차</a></li>
+                    </ul>
 
                     <h2 className="font-bold text-gray-800">자주 묻는 질문</h2>
-                    <p className="text-xs"><strong>Q. AI 브랜드 네이밍은 정확한가요?</strong><br />AI는 업종 데이터와 네이밍 공식을 조합해 몇십 가지 후보를 즉시 만들어 줍니다. 최종 선택 전 도메인·상표 검증만 사람이 하면 됩니다.</p>
+                    <p className="text-xs"><strong>Q. AI 브랜드 네이밍은 정확한가요?</strong><br />AI는 업종 데이터와 네이밍 공식을 조합해 여러 후보를 즉시 만들어 줍니다. 최종 선택 전 도메인·상표 검증은 KIPRIS와 등록기관에서 직접 확인하세요.</p>
                     <p className="text-xs"><strong>Q. 영어 브랜드 이름이 좋나요, 한글이 좋나요?</strong><br />타겟과 유통 채널에 따라 다릅니다. 온라인 중심이면 영어·혼합이 유리하고, 지역 상권 기반이면 한글이 기억에 남는 경우가 많습니다.</p>
                 </section>
+            </main>
 
             {/* Bottom CTA */}
             <div className="fixed bottom-[108px] left-0 right-0 p-5 bg-white/80 backdrop-blur-md border-t border-gray-100 max-w-[480px] mx-auto z-50">
