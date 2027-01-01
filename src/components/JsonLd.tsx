@@ -1,4 +1,5 @@
 import { HOME_FAQ_DATA } from "@/lib/home-faq";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export function EnglishNamingJsonLd() {
     const appData = {
@@ -211,6 +212,60 @@ export function BreadcrumbJsonLd({ items }: { items: { name: string; url: string
         <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+        />
+    );
+}
+
+export interface BlogPostingJsonLdProps {
+    headline: string;
+    description: string;
+    datePublished: string;
+    dateModified: string;
+    url: string;
+    articleSection: string;
+    keywords: string[];
+}
+
+export function BlogPostingJsonLd({
+    headline,
+    description,
+    datePublished,
+    dateModified,
+    url,
+    articleSection,
+    keywords,
+}: BlogPostingJsonLdProps) {
+    const organization = {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+    };
+
+    const data = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline,
+        description,
+        datePublished,
+        dateModified,
+        mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": url,
+        },
+        url,
+        articleSection,
+        keywords,
+        inLanguage: "ko",
+        author: organization,
+        publisher: organization,
+    };
+
+    return (
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+            }}
         />
     );
 }

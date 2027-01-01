@@ -5,6 +5,7 @@ import { getPostBySlug, getAllPosts, getRelatedPosts, getToolCtaForPost } from "
 import { Calendar, Clock, ArrowLeft, Sparkles } from "lucide-react";
 import { notFound } from "next/navigation";
 import { canonical, absoluteUrl } from "@/lib/seo";
+import { BlogPostingJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
     return getAllPosts().map((post) => ({
@@ -40,9 +41,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     const relatedPosts = getRelatedPosts(slug, 3);
     const toolCta = getToolCtaForPost(post);
+    const postUrl = absoluteUrl(`/blog/${post.slug}`);
 
     return (
         <div className="min-h-screen bg-gray-50 flex flex-col">
+            <BlogPostingJsonLd
+                headline={post.title}
+                description={post.description}
+                datePublished={post.date}
+                dateModified={post.updatedAt ?? post.date}
+                url={postUrl}
+                articleSection={post.category}
+                keywords={post.tags}
+            />
+            <BreadcrumbJsonLd
+                items={[
+                    { name: "홈", url: absoluteUrl("/") },
+                    { name: "작명 블로그", url: absoluteUrl("/blog") },
+                    { name: post.title, url: postUrl },
+                ]}
+            />
             <Header />
             <main className="flex-1">
                 {/* Article Header */}
